@@ -173,8 +173,6 @@ struct rxIpUdpInfo
 		:length(len), ecn(ecn) {}
 };
 
-const ap_uint<2> ECN_CE = 0x3;
-
 // TODO move to UDP/IP
 struct dstTuple
 {

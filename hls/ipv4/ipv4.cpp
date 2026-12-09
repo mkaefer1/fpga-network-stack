@@ -101,8 +101,9 @@ void generate_ipv4( stream<ipv4Meta>&		txEng_ipMetaDataFifoIn,
 			header.setSrcAddr(local_ipv4_address);
 			header.setProtocol(protocol);
 
-			// Set ECN and flags accordingly 
-			header.setECN(2);
+			// Set DSCP, ECN and flags accordingly
+			header.setDSCP(IPV4_TX_DSCP);
+			header.setECN(IPV4_TX_ECN);
 			header.setFlags(2);
 
 			if (IPV4_HEADER_SIZE >= WIDTH)
@@ -191,8 +192,9 @@ void ipv4_generate_ipv4( stream<ipv4Meta>&		txEng_ipMetaDataFifoIn,
 			header.setSrcAddr(local_ipv4_address);
 			header.setProtocol(protocol);
 
-			// Set ECN and flags accordingly 
-			header.setECN(1);
+			// Set DSCP, ECN and flags accordingly
+			header.setDSCP(IPV4_TX_DSCP);
+			header.setECN(IPV4_TX_ECN);
 			header.setFlags(1);
 
 			if (IPV4_HEADER_SIZE >= WIDTH)

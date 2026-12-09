@@ -31,6 +31,18 @@
 
 const uint32_t IPV4_HEADER_SIZE = 160;
 
+// ECN codepoints (low two bits of the TOS byte)
+const ap_uint<2> ECN_NOT_ECT = 0x0;
+const ap_uint<2> ECN_ECT1    = 0x1;
+const ap_uint<2> ECN_ECT0    = 0x2;
+const ap_uint<2> ECN_CE      = 0x3;
+
+// DSCP and ECN of every transmitted IPv4 packet (TOS byte 0x6A).
+// DSCP 26 is the usual RoCE traffic class; switches commonly enable ECN marking only for
+// that queue (verified on the ETH HACC switch: DSCP 0 traffic is never CE-marked).
+const ap_uint<6> IPV4_TX_DSCP = 26;
+const ap_uint<2> IPV4_TX_ECN  = ECN_ECT0;
+
 struct ipv4Meta
 {
 	ap_uint<32> their_address;
@@ -647,10 +659,16 @@ public:
 		header[54] = flag; 
 	}
 
-	// New function to set ECN
-	void setECN(const ap_uint<1> ECN)
+	// Sets the DSCP field (upper six bits of the TOS byte)
+	void setDSCP(const ap_uint<6> dscp)
 	{
-		header[9] = ECN;
+		header(15, 10) = dscp;
+	}
+
+	// Sets the ECN field (lower two bits of the TOS byte), use the ECN_* codepoints
+	void setECN(const ap_uint<2> ecn)
+	{
+		header(9, 8) = ecn;
 	}
 
 	// ECN codepoints: 00 Not-ECT, 10 ECT(0), 01 ECT(1), 11 CE
