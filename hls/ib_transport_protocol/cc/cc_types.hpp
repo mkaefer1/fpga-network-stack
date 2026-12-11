@@ -83,6 +83,7 @@ static const uint8_t CC_MOD_ID_IDENTITY = 1;
 // 16+: external modules (separate IPs behind the rocev2 cc ports, CC_EXT_MODULES)
 static const uint8_t CC_MOD_ID_EXT_FIRST    = 16;
 static const uint8_t CC_MOD_ID_EXT_IDENTITY = 16; // test module, hls/cc_ext/identity
+static const uint8_t CC_MOD_ID_EXT_ML_GENERAL = 17; // ML model, scenario agnostic, hls/cc_ext/ml_general
 
 // Module select register (shell CC_MODULE_SEL_REG): this value means "the build default" (CC_DEFAULT_MODULE).
 // It is the reset value, so neither the shell nor software needs to know which module the build defaults to
